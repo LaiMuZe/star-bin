@@ -1,0 +1,397 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1714;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Georgia', serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    width: 100%;
+    background: #2a2520;
+    background-image: radial-gradient(ellipse at 20% 50%, #3d352e 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, #3d352e 0%, transparent 60%);
+    border: 2px solid #8a7a5a;
+    border-radius: 18px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 80px rgba(201, 168, 76, 0.05);
+    position: relative;
+}
+
+.container::before,
+.container::after {
+    content: "◆";
+    color: #c9a84c;
+    font-size: 14px;
+    position: absolute;
+    opacity: 0.3;
+}
+.container::before {
+    top: 14px;
+    left: 20px;
+}
+.container::after {
+    bottom: 14px;
+    right: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #5a4e3e;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.crest {
+    font-size: 24px;
+    color: #c9a84c;
+    text-shadow: 0 0 12px rgba(201, 168, 76, 0.25);
+}
+.header h1 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #e8dcc8;
+    letter-spacing: 3px;
+    font-family: 'Georgia', serif;
+}
+.header-year {
+    color: #a09078;
+    font-size: 14px;
+    font-style: italic;
+    background: #1f1b17;
+    padding: 3px 14px;
+    border-radius: 30px;
+    border: 1px solid #5a4e3e;
+}
+.footer-status {
+    text-align: center;
+    color: #5a4e3e;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding-top: 14px;
+    border-top: 1px solid #3d352e;
+    font-family: 'Segoe UI', sans-serif;
+    margin-top: 4px;
+}
+
+/* 入口 */
+.entry-content {
+    text-align: center;
+    padding: 40px 20px 30px;
+}
+.entry-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+.entry-content h2 {
+    color: #e8dcc8;
+    font-family: 'Georgia', serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+.entry-content p {
+    color: #a09078;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto 28px;
+}
+
+.btn-entry {
+    background: transparent;
+    border: 2px solid #c9a84c;
+    color: #c9a84c;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 14px 48px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    letter-spacing: 4px;
+    transition: all 0.3s ease;
+    background: rgba(201, 168, 76, 0.06);
+}
+.btn-entry:hover {
+    background: rgba(201, 168, 76, 0.18);
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.15);
+    transform: scale(1.02);
+}
+.btn-entry:active {
+    transform: scale(0.96);
+}
+
+/* 进度 */
+.progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #3d352e;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #c9a84c, #e8dcc8);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+.progress-text {
+    color: #a09078;
+    font-size: 13px;
+    letter-spacing: 1px;
+    min-width: 44px;
+    text-align: right;
+}
+
+.dimension-label {
+    text-align: center;
+    color: #c9a84c;
+    font-size: 18px;
+    font-family: 'Georgia', serif;
+    letter-spacing: 6px;
+    padding: 8px 0 4px;
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
+}
+
+/* 转盘 */
+.wheel-area {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 6px;
+    position: relative;
+}
+.wheel-wrapper {
+    position: relative;
+    width: 340px;
+    height: 340px;
+}
+#wheelCanvas {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 40px rgba(201, 168, 76, 0.1), inset 0 0 60px rgba(0, 0, 0, 0.3);
+}
+.pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    color: #c9a84c;
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.5);
+    z-index: 10;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+    line-height: 1;
+}
+
+.result-display {
+    text-align: center;
+    padding: 10px 0 6px;
+    min-height: 44px;
+}
+.result-label {
+    color: #6a5e4e;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-right: 12px;
+}
+.result-value {
+    color: #e8dcc8;
+    font-size: 22px;
+    font-family: 'Georgia', serif;
+    transition: all 0.3s;
+}
+.result-value.highlight {
+    color: #c9a84c;
+    text-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+}
+
+.btn-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 6px 0 10px;
+}
+.btn-wheel {
+    background: transparent;
+    border: 2px solid #c9a84c;
+    color: #c9a84c;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 12px 40px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    background: rgba(201, 168, 76, 0.06);
+    min-width: 180px;
+}
+.btn-wheel:hover:not(:disabled) {
+    background: rgba(201, 168, 76, 0.18);
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.15);
+    transform: scale(1.02);
+}
+.btn-wheel:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* 人物档案 */
+.result-banner {
+    text-align: center;
+    color: #c9a84c;
+    font-size: 20px;
+    font-family: 'Georgia', serif;
+    letter-spacing: 6px;
+    padding: 6px 0 16px;
+    text-shadow: 0 0 30px rgba(201, 168, 76, 0.15);
+}
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+    background: rgba(26, 23, 20, 0.5);
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid #3d352e;
+    margin-bottom: 16px;
+}
+.profile-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(90, 78, 62, 0.2);
+}
+.profile-item:nth-last-child(1),
+.profile-item:nth-last-child(2) {
+    border-bottom: none;
+}
+.profile-item .label {
+    color: #a09078;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.profile-item .value {
+    color: #e8dcc8;
+    font-size: 15px;
+    font-family: 'Georgia', serif;
+    text-align: right;
+}
+
+.narrative-box {
+    margin-bottom: 16px;
+}
+.narrative-divider {
+    text-align: center;
+    color: #5a4e3e;
+    font-size: 13px;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+}
+.narrative-text {
+    background: rgba(26, 23, 20, 0.6);
+    padding: 16px 20px;
+    border-radius: 10px;
+    border-left: 3px solid #c9a84c;
+    color: #d4c9b8;
+    font-size: 15px;
+    line-height: 1.8;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 16px 14px 14px;
+    }
+    .header h1 {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+    .header-year {
+        font-size: 12px;
+        padding: 2px 10px;
+    }
+    .wheel-wrapper,
+    #wheelCanvas {
+        width: 260px;
+        height: 260px;
+    }
+    .pointer {
+        font-size: 30px;
+        top: -14px;
+    }
+    .dimension-label {
+        font-size: 15px;
+        letter-spacing: 4px;
+    }
+    .result-value {
+        font-size: 18px;
+    }
+    .btn-wheel {
+        font-size: 15px;
+        padding: 10px 24px;
+        min-width: 140px;
+    }
+    .btn-entry {
+        font-size: 16px;
+        padding: 12px 32px;
+    }
+    .entry-content {
+        padding: 24px 12px 20px;
+    }
+    .entry-content h2 {
+        font-size: 20px;
+    }
+    .entry-icon {
+        font-size: 48px;
+    }
+    .profile-card {
+        grid-template-columns: 1fr;
+        padding: 12px 14px;
+    }
+    .profile-item {
+        padding: 4px 0;
+    }
+    .result-banner {
+        font-size: 16px;
+        letter-spacing: 4px;
+    }
+    .container::before,
+    .container::after {
+        display: none;
+    }
+    .narrative-text {
+        font-size: 14px;
+        padding: 12px 14px;
+    }
+}

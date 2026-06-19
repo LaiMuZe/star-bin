@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>帝国人物志 · 命运转盘</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== 入口界面 ===== -->
+    <div class="container" id="entryContainer">
+        <div class="header">
+            <div class="header-left">
+                <span class="crest">⚔</span>
+                <h1>帝国人物志 · 第七纪</h1>
+            </div>
+            <span class="header-year">风蚀历 117 年</span>
+        </div>
+        <div class="entry-content">
+            <div class="entry-icon">🎯</div>
+            <h2>命运之轮 · 即将转动</h2>
+            <p>九重命运逐一揭晓，每一次旋转都决定一位帝国传奇的诞生。</p>
+            <button class="btn-entry" id="enterBtn">⚔ 命运抉择 ⚔</button>
+        </div>
+        <div class="footer-status">⏳ 等待命运的召唤...</div>
+    </div>
+
+    <!-- ===== 转盘界面 ===== -->
+    <div class="container" id="wheelContainer" style="display:none;">
+        <div class="header">
+            <div class="header-left">
+                <span class="crest">⚔</span>
+                <h1>帝国人物志 · 第七纪</h1>
+            </div>
+            <span class="header-year" id="yearDisplay">风蚀历 117 年</span>
+        </div>
+        <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-bar-inner" id="progressBar"></div></div>
+            <span class="progress-text" id="progressText">0 / 9</span>
+        </div>
+        <div class="dimension-label" id="dimLabel">性别</div>
+        <div class="wheel-area">
+            <div class="wheel-wrapper">
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                <div class="pointer">▼</div>
+            </div>
+        </div>
+        <div class="result-display">
+            <span class="result-label" id="resultLabel">结果</span>
+            <span class="result-value" id="resultValue">???</span>
+        </div>
+        <div class="btn-wrap">
+            <button class="btn-wheel" id="wheelBtn">🎲 转动命运</button>
+        </div>
+        <div class="footer-status" id="statusMsg">点击转盘，命运开始旋转</div>
+    </div>
+
+    <!-- ===== 人物档案界面 ===== -->
+    <div class="container" id="resultContainer" style="display:none;">
+        <div class="header">
+            <div class="header-left">
+                <span class="crest">⚔</span>
+                <h1>帝国人物志 · 第七纪</h1>
+            </div>
+            <span class="header-year" id="yearResult">风蚀历 117 年</span>
+        </div>
+        <div class="result-banner">✦ 命运已定 · 传奇诞生 ✦</div>
+        <div class="profile-card">
+            <div class="profile-item"><span class="label">性别</span><span class="value" id="rGender">—</span></div>
+            <div class="profile-item"><span class="label">姓名</span><span class="value" id="rName">—</span></div>
+            <div class="profile-item"><span class="label">年龄</span><span class="value" id="rAge">—</span></div>
+            <div class="profile-item"><span class="label">家庭背景</span><span class="value" id="rFamily">—</span></div>
+            <div class="profile-item"><span class="label">自身能力</span><span class="value" id="rAbility">—</span></div>
+            <div class="profile-item"><span class="label">帝国势力</span><span class="value" id="rFaction">—</span></div>
+            <div class="profile-item"><span class="label">性格</span><span class="value" id="rTrait">—</span></div>
+            <div class="profile-item"><span class="label">友人</span><span class="value" id="rFriend">—</span></div>
+            <div class="profile-item"><span class="label">爱人</span><span class="value" id="rLove">—</span></div>
+        </div>
+        <div class="narrative-box">
+            <div class="narrative-divider">◆ 叙事片段 ◆</div>
+            <div class="narrative-text" id="rNarrative"></div>
+        </div>
+        <div class="btn-wrap">
+            <button class="btn-entry" id="retryBtn">✦ 重写命运 ✦</button>
+        </div>
+        <div class="footer-status" style="color:#c9a84c;">✦ 编年史刻录完成 ✦</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
